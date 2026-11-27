@@ -1,4 +1,4 @@
-# para roda o código, digite no terminal :
+# para roda o código, digite no terminal : uvicorn main:app --reload
 
 from fastapi import FastAPI
 

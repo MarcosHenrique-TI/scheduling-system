@@ -4,4 +4,7 @@ services_router = APIRouter(prefix = "/services",tags =["service"]) #definição
 
 @services_router.get("/")
 async def servicos():
+    """
+    Lista todos os serviços e procedimentos disponíveis para agendamento, incluindo duração e valor.
+    """
     return{"Serviços Diponíveis": "consulta, etc..."}
