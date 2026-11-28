@@ -11,6 +11,6 @@ async def agendamento():
     - **Acesso:** Requer usuário autenticado com perfil `cliente` ou `admin`.
     - **Validação de conflito:** Verifica se o profissional já possui outro agendamento ativo no mesmo intervalo de data e horário.
     - **Retorno:** Confirma a reserva criada (`201 Created`) ou retorna erro de conflito (`409 Conflict`) caso o horário esteja indisponível.
-
+    
     """
     return {"mensagem": "Agendar consultas"}
