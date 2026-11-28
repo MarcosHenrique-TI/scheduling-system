@@ -1,12 +1,32 @@
-.env
+# Ambiente virtual e cache Python
 .venv/
-database.db
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Base de dados local e ficheiros temporários do SQLite
+*.db
 *.db-journal
 *.db-wal
 *.db-shm
+*.sqlite3
 
-__pycache__/
-*.py[cod]
+# Testes, linters e verificação de tipos
 .pytest_cache/
+.coverage
+htmlcov/
 .ruff_cache/
 .mypy_cache/
+
+# Editores / IDE e sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
