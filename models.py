@@ -17,18 +17,18 @@ class User(Base):
     id= Column("id", Integer, primary_key=True, autoincrement= True)
     name=Column("name", String, nullable= False)
     email=Column("email", String, nullable=False, unique=True)
-    password_hash=Column("password_hash", String, nullable=False)
-    birth_date= Column("birth_date", Date)
+    password=Column("password", String, nullable=False)
     phone= Column("phone", String,nullable=False)
     cpf = Column("cpf", String(11), nullable=False, unique=True)
+    role = Column("role", String, default="patient", nullable=False)  # patient, doctor, admin
 
-    def __init__(self, name, email, password_hash, birth_date, phone, cpf):
+    def __init__(self, name, email, password, phone, cpf, role = "patient"):
         self.name = name
         self.email = email
-        self.password_hash = password_hash
-        self.birth_date = birth_date
+        self.password = password
         self.phone = phone
         self.cpf = cpf
+        self.role = role
 
 #criação da tabela consulta
 class Consultation(Base):
@@ -68,18 +68,20 @@ class Doctor(Base):
     id= Column("id", Integer, primary_key=True, autoincrement= True)
     name=Column("name", String, nullable= False)
     email=Column("email", String, nullable=False, unique=True)
-    password_hash=Column("password_hash", String, nullable=False)
+    password=Column("password", String, nullable=False)
     phone= Column("phone", String,nullable=False)
     cpf = Column("cpf", String(11), nullable= False, unique=True)
+    role = Column("role", String, default="doctor", nullable=False)
     active = Column("active", Boolean, default=True)
 
-    def __init__(self, name, email, password_hash, phone, cpf, active=True):
+    def __init__(self, name, email, password, phone, cpf, role = "doctor", active=True):
         self.name = name
         self.email = email
-        self.password_hash = password_hash
+        self.password = password
         self.phone = phone
         self.cpf = cpf
         self.active = active
+        self.role = role
 
 class Service(Base):
     __tablename__ = "service"
