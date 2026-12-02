@@ -58,3 +58,17 @@ class AppointmentSchema(BaseModel):
     
     class Config:
         from_attributes = True
+
+class UserLogin(BaseModel):
+    password: str
+    email:str
+
+    class Config:
+            from_attributes = True
+
+class DoctorLogin(BaseModel):
+    password: str
+    email:str
+     
+    class Config:
+        from_attributes = True
