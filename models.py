@@ -20,7 +20,7 @@ class User(Base):
     password=Column("password", String, nullable=False)
     phone= Column("phone", String,nullable=False)
     cpf = Column("cpf", String(11), nullable=False, unique=True)
-    role = Column("role", String, default="patient", nullable=False)  # patient, doctor, admin
+    role = Column("role", String, default="patient", nullable=False)  # patient, attendant, doctor, admin
 
     def __init__(self, name, email, password, phone, cpf, role = "patient"):
         self.name = name

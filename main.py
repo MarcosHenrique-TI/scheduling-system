@@ -18,6 +18,7 @@ from routers.auth_routes import auth_router
 from routers.appointments_routes import appointments_router
 from routers.schedules_routes import schedules_router
 from routers.services_routes import services_router
+from routers.doctors_routes import doctors_router
 
 
 
@@ -25,3 +26,4 @@ app.include_router(auth_router)
 app.include_router(appointments_router)
 app.include_router(schedules_router)
 app.include_router(services_router)
+app.include_router(doctors_router)

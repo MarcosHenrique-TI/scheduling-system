@@ -1,6 +1,7 @@
 from pydantic import BaseModel, field_validator
 from typing import Optional
 from validators import normalize_and_validate_cpf, normalize_and_validate_email
+from datetime import date, datetime
 
 
 class UserSchema(BaseModel):
@@ -45,4 +46,15 @@ class DoctorSchema(BaseModel):
     @classmethod
     def validate_cpf(cls, value: str) -> str:
         return normalize_and_validate_cpf(value)
+
+class AppointmentSchema(BaseModel):
+    id_user: int
+    id_doctor: int
+    id_service: int
+    date_time: datetime
+    reason: Optional[str]
+    status: Optional[str] = "AGENDADA"
+    duration_minutes: Optional[int]
     
+    class Config:
+        from_attributes = True

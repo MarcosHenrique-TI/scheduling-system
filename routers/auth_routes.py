@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException
 from routers.dependecies import get_session
-from models import User, Doctor
+from models import User
 from main import bcrypt_context
-from schemas import UserSchema, DoctorSchema
+from schemas import UserSchema
 
 auth_router = APIRouter(prefix = "/auth", tags =["auth"]) #definição do do roteador, com seu prefixo e tags (para o docs)     
 
@@ -36,6 +36,8 @@ async def create_account(User_data: UserSchema, session= Depends(get_session)):
         session.add(new_user)
         session.commit()
         return{"mesagem":f"Usuário cadastrado com sucesso ({User_data.name})"}
+
+
 
 
     
