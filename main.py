@@ -1,4 +1,4 @@
-# para roda o código, digite no terminal : uvicorn main:app --reload
+# para roda o código, digite no terminal : uvicorn main:app --reload ou python -m uvicorn main:app --reload
 
 from fastapi import FastAPI
 from passlib.context import CryptContext
@@ -9,6 +9,8 @@ import os
 load_dotenv()
 
 SECRET_KEY = os.getenv("SECRET_KEY")
+ALGORITHM = os.getenv("ALGORITHM")
+ACCESS_TOKEN_EXPIRED_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRED_MINUTES"))
 
 bcrypt_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
