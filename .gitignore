@@ -17,4 +17,5 @@ __pycache__/
 # Configurações locais do editor
 .vscode/
 
-##
+## testes
+test.py

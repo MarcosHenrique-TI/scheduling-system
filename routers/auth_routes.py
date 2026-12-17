@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
-from routers.dependecies import get_session
 from models import User
+from routers.dependecies import get_session, token_verify
 from main import bcrypt_context, ALGORITHM, ACCESS_TOKEN_EXPIRED_MINUTES, SECRET_KEY
 from schemas import UserSchema, UserLogin
 from jose import jwt, JWTError
@@ -12,19 +12,12 @@ auth_router = APIRouter(prefix = "/auth", tags =["auth"]) #definição do do rot
 # Autenticação criado por token JWT
 def create_token(user_id: int, role: str, token_duration = timedelta(minutes= ACCESS_TOKEN_EXPIRED_MINUTES)):
     expire_date= datetime.now(timezone.utc) + token_duration
-    dic_info = {"sub": user_id, 
+    dic_info = {"sub": str(user_id), 
                 "role" : role, 
                 "exp" : expire_date
     }
     encoded_jwt = jwt.encode(dic_info, SECRET_KEY, ALGORITHM)
     return encoded_jwt
-
-#verificar token
-def token_verify(token, session= Depends(get_session)):
-    #extrair o id
-    user = session.query(User).filter(User.id == 1).fist()
-    User = session.query(User).filter(User.role == "patient").fist()
-    return user
 
 
 def auth_user(email,password,session):
@@ -86,10 +79,9 @@ async def login(login_schema: UserLogin, session= Depends(get_session)):
     }
 
 @auth_router.get("/refresh")
-async def token_verify(token):
+async def user_refresh_token(user: User = Depends(token_verify)):
     #verificação de token
     role = user.role or "patient"
-    user = token_verify(token)
     access_token = create_token(user_id=user.id, role=role)
     return {
             "access_token": access_token,
