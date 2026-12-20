@@ -5,6 +5,7 @@ from main import bcrypt_context, ALGORITHM, ACCESS_TOKEN_EXPIRED_MINUTES, SECRET
 from schemas import DoctorSchema, DoctorLogin
 from jose import jwt
 from datetime import datetime, timedelta, timezone
+from fastapi.security import OAuth2PasswordRequestForm
 
 
 
@@ -78,6 +79,19 @@ async def login(login_schema: DoctorLogin, session= Depends(get_session)):
         "role": role,
     }
 
+@doctors_router.post("/login-form")
+async def loginform(request_form: OAuth2PasswordRequestForm = Depends(), session= Depends(get_session)):
+    doctor = auth_doctor(request_form.username, request_form.password, session)
+    if not doctor:
+        raise HTTPException(status_code=400, detail="Não foi possível fazer login. Verifique seu e-mail e sua senha.")
+    else:
+        role = doctor.role or "doctor"
+        access_token = create_token(doctor_id=doctor.id, role=role)
+        return {
+        "access_token": access_token,
+        "token_type": "Bearer",
+        "role": role,
+    }
 
 @doctors_router.get("/refresh")
 async def doctor_refresh_token(doctor: Doctor = Depends(token_verify_doc)):

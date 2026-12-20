@@ -1,10 +1,11 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from routers.dependecies import get_session
+from routers.dependecies import get_session, token_verify
 from schemas import AppointmentSchema
 from models import Consultation
 
-appointments_router = APIRouter(prefix = "/appointments", tags =["appointment"]) #definição do do roteador, com seu prefixo e tags (para o docs)
+
+appointments_router = APIRouter(prefix = "/appointments", tags =["appointment"], dependencies=[Depends(token_verify)]) #definição do do roteador, com seu prefixo e tags (para o docs)
 
 @appointments_router.get("/") 
 async def appointment():
@@ -17,7 +18,7 @@ async def appointment():
         - **Retorno:** Confirma a reserva criada (`201 Created`) ou retorna erro de conflito (`409 Conflict`) caso o horário esteja indisponível.
         
         """
-@appointments_router.post("/appointment", status_code= 201)
+@appointments_router.post("/create-appointment", status_code= 201)
 async def create_appointment(appointment_schema : AppointmentSchema, session= Depends(get_session)):
     new_consultation = Consultation(
         appointment_schema.id_user, 
@@ -33,3 +34,15 @@ async def create_appointment(appointment_schema : AppointmentSchema, session= De
     session.refresh(new_consultation)
 
     return {"mensagem": f"Consulta realizada com sucesso. Código da consulta {create_appointment.id}"}
+
+@appointments_router.post("/cancel/{consulation_id}", status_code= 201)
+async def cancel_appointment(consulation_id : int, session= Depends(get_session)):
+    appointment = session.query(Consultation).filter(Consultation.id == consulation_id).first()
+    if not appointment:
+        raise HTTPException(status_code= 400, detail="consulta não encontrada")
+    appointment.status = "CANCELADA"
+    session.comit()
+    return{
+        "mensagem": f"consulta num:{consulation_id} cancelada com sucesso",
+        "consulta": appointment
+    }

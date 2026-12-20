@@ -59,6 +59,24 @@ class AppointmentSchema(BaseModel):
     class Config:
         from_attributes = True
 
+class ServiceSchema(BaseModel):
+    id_service: int
+    name: str
+    description: Optional[str]
+    duration_minutes: Optional[int]
+
+    class Config:
+         from_attributes = True
+
+class ServiceCreateSchema(BaseModel):
+    name: str
+    description: Optional[str]
+    duration_minutes: Optional[int]
+
+    class Config:
+         from_attributes = True
+
+
 class UserLogin(BaseModel):
     password: str
     email:str
