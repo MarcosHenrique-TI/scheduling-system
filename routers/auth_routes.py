@@ -5,6 +5,8 @@ from main import bcrypt_context, ALGORITHM, ACCESS_TOKEN_EXPIRED_MINUTES, SECRET
 from schemas import UserSchema, UserLogin
 from jose import jwt, JWTError
 from datetime import datetime, timedelta, timezone
+from fastapi.security import OAuth2PasswordRequestForm
+
 
 auth_router = APIRouter(prefix = "/auth", tags =["auth"]) #definição do do roteador, com seu prefixo e tags (para o docs)     
 
@@ -74,6 +76,20 @@ async def login(login_schema: UserLogin, session= Depends(get_session)):
         return {
         "access_token": access_token,
         "refresh_token": refresh_token,
+        "token_type": "Bearer",
+        "role": role,
+    }
+
+@auth_router.post("/login-form")
+async def loginform(request_form: OAuth2PasswordRequestForm = Depends(), session= Depends(get_session)):
+    user = auth_user(request_form.username, request_form.password, session)
+    if not user:
+        raise HTTPException(status_code=400, detail="Não foi possível fazer login. Verifique seu e-mail e sua senha.")
+    else:
+        role = user.role or "patient"
+        access_token = create_token(user_id=user.id, role=role)
+        return {
+        "access_token": access_token,
         "token_type": "Bearer",
         "role": role,
     }
